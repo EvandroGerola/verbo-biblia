@@ -90,3 +90,6 @@ header{background:#202b32;border-color:#34434c}
 
 /* Evita zoom de foco em campos de comentário, inclusive em telas ampliadas. */
 .comment-form input{font-size:16px}
+
+/* Campo de comentário legível no Safari do iPhone. */
+.comment-form input{font-size:18px;line-height:1.35;-webkit-text-size-adjust:100%;text-size-adjust:100%}
