@@ -10,11 +10,11 @@ function dailyTheme(text){
   const themes=[['Amor',/\b(amor|amar|ameis|amou|amado|amados)\b/],['Esperança',/\b(esperanca|esperar|espera|esperamos)\b/],['Fé',/\b(fe|cre|creem|crer|confiar|confia)\b/],['Paz',/\b(paz|pacificos|pacificador)\b/],['Oração',/\b(oracao|orar|orai|orou|suplicas)\b/],['Sabedoria',/\b(sabedoria|sabio|sabia|entendimento)\b/],['Gratidão',/\b(gratidao|gracas|agradecer|agradeca)\b/],['Justiça',/\b(justica|justo|justos|julgar)\b/],['Perdão',/\b(perdao|perdoar|perdoa|perdoado)\b/],['Coragem',/\b(coragem|corajoso|animo|fortalecei)\b/],['Vida',/\b(vida|viver|vivera|vidas)\b/]];
   return themes.find(([,pattern])=>pattern.test(value))?.[0]||'Reflexão';
 }
-function makeDailyPosts(date){const day=localDayNumber(date),themes=['sage','sand','blue'];return themes.map((theme,i)=>{const index=((day*3+i)*37%dailyPool.length+dailyPool.length)%dailyPool.length;return {...dailyPool[index],theme,topic:'Leitura de hoje',caption:'Reserve um instante para refletir sobre esta passagem. ✨'}})}
+function makeDailyPosts(date){const day=localDayNumber(date),themes=['sage','sand','blue'];return themes.map((theme,i)=>{const index=((day*3+i)*37%dailyPool.length+dailyPool.length)%dailyPool.length;return {...dailyPool[index],theme,topic:'Leitura de hoje',caption:'Reserve um instante para refletir sobre esta passagem'}})}
 let dailyDate=localDayNumber(new Date()),posts=makeDailyPosts(new Date());
 let saved=[],liked=[];
 const feed=document.querySelector('#feed'),overlay=document.querySelector('#overlay'),content=document.querySelector('#sheet-content'),title=document.querySelector('#sheet-title');
-function render(){feed.innerHTML=posts.map(p=>`<article class="post"><div class="post-head"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div><div class="post-author"><strong>Palavra do dia</strong><small>${dailyTheme(p.verse)}</small></div><button class="dots" aria-label="Mais opções">···</button></div><div class="verse-art ${p.theme}"><span class="art-label">UM MOMENTO DE FÉ</span><span class="art-star">✳</span><p class="verse">“${p.verse}”</p><span class="reference">${p.ref}</span></div><div class="post-actions"><button class="action ${liked.includes(p.id)?'liked':''}" data-like="${p.id}" aria-label="Curtir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 5.7a4.8 4.8 0 0 0-6.8 0L12 7l-1.3-1.3a4.8 4.8 0 0 0-6.8 6.8L12 20l8.1-7.5a4.8 4.8 0 0 0 0-6.8Z"/></svg></button><button class="action" data-share="${p.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.6l7.2 3.2L13.4 21 21 3Z"/><path d="m10.2 13.8 4.1-4.1"/></svg></button><button class="action save ${saved.includes(p.id)?'saved':''}" data-save="${p.id}" aria-label="Salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg></button></div><div class="caption"><p>${p.caption}</p></div></article>`).join('')}
+function render(){feed.innerHTML=posts.map(p=>`<article class="post"><div class="post-head"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div><div class="post-author"><strong>Palavra do dia</strong><small>${dailyTheme(p.verse)}</small></div><button class="dots" aria-label="Mais opções">···</button></div><div class="verse-art ${p.theme}" role="button" tabindex="0" aria-label="Abrir versículo em tela cheia"><span class="art-label">UM MOMENTO DE FÉ</span><span class="art-star">✳</span><p class="verse">“${p.verse}”</p><span class="reference">${p.ref}</span></div><div class="post-actions"><button class="action ${liked.includes(p.id)?'liked':''}" data-like="${p.id}" aria-label="Curtir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 5.7a4.8 4.8 0 0 0-6.8 0L12 7l-1.3-1.3a4.8 4.8 0 0 0-6.8 6.8L12 20l8.1-7.5a4.8 4.8 0 0 0 0-6.8Z"/></svg></button><button class="action" data-share="${p.id}" aria-label="Compartilhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.6l7.2 3.2L13.4 21 21 3Z"/><path d="m10.2 13.8 4.1-4.1"/></svg></button><button class="action save ${saved.includes(p.id)?'saved':''}" data-save="${p.id}" aria-label="Salvar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg></button></div><div class="caption"><p>${p.caption}<span class="caption-dot">.</span></p></div></article>`).join('')}
 function toast(message){const t=document.querySelector('#toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 function openSheet(name,html){title.textContent=name;content.innerHTML=html;overlay.hidden=false}
 async function showSaved(){
@@ -34,12 +34,12 @@ function explore(){
       const ref=book.name+' '+chapter.chapter+':'+verse.verse, refNorm=normalize(ref), textNorm=normalize(verse.text), combined=refNorm+' '+textNorm;
       const found=terms.filter(term=>combined.includes(term)).length;if(!found)continue;
       let score=found*10+(found===terms.length?30:0)+(textNorm.includes(query)?40:0)+(refNorm===query?100:0)+(refNorm.includes(query)?30:0);
-      matches.push({ref,text:verse.text,score});
+      matches.push({ref,text:verse.text,score,bookIndex:window.BIBLIA.books.indexOf(book),chapterIndex:book.chapters.indexOf(chapter),verseIndex:chapter.verses.indexOf(verse)});
     }
     matches.sort((a,b)=>b.score-a.score);results.replaceChildren();
     if(!matches.length){const p=document.createElement('p');p.textContent='Nenhum versículo encontrado. Tente outra palavra ou referência.';results.appendChild(p);return}
     const summary=document.createElement('p');summary.className='search-summary';summary.textContent=matches.length+' '+(matches.length===1?'versículo encontrado':'versículos encontrados')+(matches.length>50?' · mostrando os 50 mais relevantes':'');results.appendChild(summary);
-    matches.slice(0,50).forEach(match=>{const item=document.createElement('div');item.className='result';const ref=document.createElement('strong');ref.textContent=match.ref;const text=document.createElement('p');text.textContent='“'+match.text+'”';item.append(ref,text);results.appendChild(item)});
+    matches.slice(0,50).forEach(match=>{const item=document.createElement('button');item.type='button';item.className='result search-result';const ref=document.createElement('strong');ref.textContent=match.ref;const text=document.createElement('p');text.textContent='“'+match.text+'”';item.append(ref,text);item.onclick=()=>{overlay.hidden=true;window.openBibleAt(match.bookIndex,match.chapterIndex,match.verseIndex)};results.appendChild(item)});
   },180)});
 }
 function openDailyShare(post){openShareOptions('“'+post.verse+'” — '+post.ref)}
@@ -59,3 +59,16 @@ function refreshDailyPosts(){const now=new Date(),day=localDayNumber(now);if(day
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshDailyPosts();refreshDailySocial()}});
 setInterval(()=>{if(!document.hidden)refreshDailySocial()},20000);
 refreshDailyPosts();
+
+// Visualização ampliada do trecho selecionado.
+function openVerseFullscreen(source){
+  const daily=source.classList.contains('verse-art');
+  const dialog=document.createElement('div');dialog.className='verse-fullscreen';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','Versículo em tela cheia');
+  const close=document.createElement('button');close.className='verse-fullscreen-close';close.type='button';close.setAttribute('aria-label','Fechar tela cheia');close.textContent='×';
+  const content=document.createElement('div');content.className='verse-fullscreen-content';
+  if(daily){const quote=document.createElement('p');quote.className='verse-fullscreen-text';quote.textContent=source.querySelector('.verse').textContent;content.appendChild(quote)}else{source.querySelectorAll('.reading-verse').forEach(line=>{const p=document.createElement('p');p.className='verse-fullscreen-line';p.textContent=line.textContent;content.appendChild(p)})}
+  const ref=document.createElement('p');ref.className='verse-fullscreen-ref';ref.textContent=source.querySelector(daily?'.reference':'.reading-reference').textContent;content.appendChild(ref);
+  const previousOverflow=document.body.style.overflow;const dismiss=()=>{dialog.remove();document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',onKey);source.focus()};const onKey=e=>{if(e.key==='Escape')dismiss()};close.onclick=dismiss;dialog.append(close,content);document.body.appendChild(dialog);document.body.style.overflow='hidden';document.addEventListener('keydown',onKey);close.focus();
+}
+document.addEventListener('click',e=>{const source=e.target.closest('.verse-art,.reading-content');if(source)openVerseFullscreen(source)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.verse-art,.reading-content')){e.preventDefault();openVerseFullscreen(e.target)}});

@@ -93,3 +93,16 @@ header{background:#202b32;border-color:#34434c}
 
 /* Campo de comentário legível no Safari do iPhone. */
 .comment-form input{font-size:18px;line-height:1.35;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+.section-heading h2 .title-dot,.feed-heading h2 .title-dot,.reader-top h1 .title-dot{color:#e9bf68;font-size:inherit}
+
+.caption-dot{color:#e9bf68}
+
+.verse-art,.reading-content{cursor:pointer}.verse-fullscreen{position:fixed;inset:0;z-index:100;background:#152c39;color:#edf7fb;display:flex;align-items:center;justify-content:center;padding:70px 26px 40px;overflow:auto}.verse-fullscreen-close{position:fixed;right:20px;top:max(18px,env(safe-area-inset-top));border:0;background:#ffffff1c;color:#fff;border-radius:50%;width:44px;height:44px;font-size:30px;line-height:1;cursor:pointer}.verse-fullscreen-content{width:100%;max-width:520px;margin:auto;text-align:center}.verse-fullscreen-text{font:clamp(24px,6vw,38px)/1.35 Georgia,serif}.verse-fullscreen-line{font:clamp(19px,4.5vw,26px)/1.6 Georgia,serif;margin:0 0 20px}.verse-fullscreen-ref{margin-top:28px;color:#b9e2f2;font-size:13px;font-weight:700;letter-spacing:1px}
+
+.search-result{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid #3c5966;padding:12px 0;text-align:left;font:inherit;color:inherit;cursor:pointer}.search-result:focus-visible{outline:2px solid #bce4f5;outline-offset:2px}
+
+
+
+
+.testament-picker{background:#294653;padding:14px 15px;border-radius:15px;margin-bottom:10px}.testament-picker label{display:block;color:#b1d1df;font-size:10px;font-weight:700;letter-spacing:1px}.testament-picker select{display:block;width:100%;margin-top:6px;background:#162b36;border:1px solid #486977;border-radius:9px;padding:10px 8px;color:#e4f3f9;font:12px "DM Sans",sans-serif}
