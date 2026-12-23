@@ -2,7 +2,17 @@
   async function authClient(){ return window.verboCloud.client(); }
   const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el};
   function setMessage(container,message){container.replaceChildren(element('p','profile-message',message))}
+  function updateWelcome(user){
+    const heading=document.querySelector('.welcome h1');
+    if(!heading)return;
+    const meta=user?.user_metadata||{};
+    const fullName=typeof meta.full_name==='string'?meta.full_name:typeof meta.name==='string'?meta.name:'';
+    const firstName=fullName.trim().split(/\s+/)[0];
+    heading.textContent=firstName?firstName+', que bom te ver por aqui':'Bom te ver por aqui';
+    const dot=document.createElement('span');dot.textContent='.';heading.appendChild(dot);
+  }
   function updateNavAvatar(user){
+    updateWelcome(user);
     const icon=document.querySelector('[data-nav="perfil"] span');
     if(!icon)return;
     icon.replaceChildren(document.createTextNode('☺'));
@@ -28,13 +38,13 @@
     const body=document.querySelector('#profile-body');
     let client;try{client=await authClient()}catch(error){setMessage(body,error.message||'Não foi possível carregar o perfil.');return}
     if(!client){
-      body.innerHTML='<div class="profile-hero"><div class="profile-avatar placeholder">☺</div><h3>Seu cantinho no Verbo</h3><p>Entre na sua conta para exibir seu nome e sua foto de perfil.</p></div><div class="profile-notice">O login está em preparação e ainda precisa ser configurado.</div><button class="social-button" disabled><span class="google-mark">G</span> Continuar com Google</button><button class="social-button" disabled><span>◈</span> Continuar com outra conta</button>';
+      body.innerHTML='<div class="profile-hero"><div class="profile-avatar placeholder">☺</div><h3>Seu cantinho no Verbo</h3><p>Entre na sua conta para exibir seu nome e sua foto de perfil.</p></div><div class="profile-notice">O login está em preparação e ainda precisa ser configurado.</div><button class="social-button" disabled><span class="google-mark">G</span> Continuar com Google</button>';
       return;
     }
     try{
       const {data:{user},error}=await client.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')throw error;
       if(!user){
-        body.innerHTML='<div class="profile-hero"><div class="profile-avatar placeholder">☺</div><h3>Que bom ter você aqui</h3><p>Entre para deixar este espaço com a sua cara.</p></div><div class="profile-feedback" role="status"></div><button class="social-button" data-provider="google"><span class="google-mark">G</span> Continuar com Google</button><button class="social-button" disabled><span>◈</span> Outras contas em breve</button>';
+        body.innerHTML='<div class="profile-hero"><div class="profile-avatar placeholder">☺</div><h3>Que bom ter você aqui</h3><p>Entre para deixar este espaço com a sua cara.</p></div><div class="profile-feedback" role="status"></div><button class="social-button" data-provider="google"><span class="google-mark">G</span> Continuar com Google</button>';
         body.querySelectorAll('[data-provider]').forEach(button=>button.onclick=async()=>{button.disabled=true;try{const redirectTo=location.origin+location.pathname;const {error}=await client.auth.signInWithOAuth({provider:button.dataset.provider,options:{redirectTo}});if(error)throw error}catch(error){body.querySelector('.profile-feedback').textContent='Não foi possível entrar. Confira se o provedor está habilitado e tente novamente.';button.disabled=false}});
         return;
       }

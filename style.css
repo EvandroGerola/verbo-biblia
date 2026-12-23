@@ -21,3 +21,35 @@
 .end-note a{color:#aec5a7;text-decoration:underline;text-underline-offset:3px}
 
 .nav-item .nav-profile-photo{width:24px;height:24px;border-radius:50%;overflow:hidden;display:block}.nav-profile-photo img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Prévia: azul suave sobre fundo escuro */
+:root{--ink:#e7f1f6;--muted:#a6bdc9;--green:#a9d6ea;--cream:#101d26;--line:#304653}
+body{background:#09131b}.app{background:#14232d}header{background:rgba(20,35,45,.97);border-color:#304653}
+.brand,.icon-button{color:#b8dff0}.brand-dot,.sun{color:#a9d6ea}.eyebrow,.section-kicker,.welcome p:last-child{color:#a8c5d1}
+.journey,.reader-controls{background:#203642;border-color:#35505e}.section-heading h2,.feed-heading h2,.reader-top h1{color:#e8f4f9}.journey-count{background:#365563;color:#d4eaf3}
+.day{color:#a6c2cf}.day span{background:#2c4653;border-color:#547483;color:#d0e5ee}.day.done span,.day.today.done span{background:#a9d6e8;border-color:#a9d6e8;color:#17323f}.day.today span{border-color:#c8eaf8;box-shadow:0 0 0 2px #b4e4f633}.day.today small{color:#d8f2fc}.journey-note{border-color:#3b5663;color:#aac8d5}
+.filter{background:#253e4b;border-color:#3b5968;color:#d4eaf3}.post,.chapter-card{background:#1c303b;border-color:#36515d}.avatar{background:#3b5d6b;color:#d1ecf7}.post-author strong,.caption strong{color:#e0f1f7}.post-author small,.caption,.dots,.action{color:#adc6d0}.save.saved{color:#b9e8fb}
+.bottom-nav,.sheet{background:#1a2d38;border-color:#37505b}.nav-item{color:#90aeba}.nav-item.active{color:#bfe9fa}.overlay{background:#07131cbb}.sheet p,.sheet li{color:#b4cbd5}.sheet-top button{color:#c9e6f1}.sheet input,.reader-controls select{background:#162b36;border-color:#486977;color:#e4f3f9}.result{border-color:#3c5966}.result strong{color:#c4eafb}
+.reader-entry{background:#7cb8d0;color:#102b38}.reader-close{background:#263f4c;border-color:#486978;color:#daeff7}.reader-controls label,.chapter-kicker,.chapter-intro,.reader-caption{color:#b1d1df}.chapter-card h2,.verse-line{color:#e1eff5}.verse-line sup,.reader-spark{color:#aedcee}.chapter-next{background:#355766;color:#e2f5fc}.source-note,.chapter-end,.end-note{color:#a0bdc9}.source-note a,.end-note a{color:#bce4f5}#toast{background:#b3e0f1;color:#132f3c}
+.comments-area{background:#142e3cf2}.comment-form button{background:#c3e5f2;color:#173743}
+.profile-avatar,.profile-avatar img{background:#3b5d6c}.profile-avatar{color:#d6eef7}.profile-hero h3{color:#e5f3f8}.profile-hero p,.profile-note{color:#b5cbd5}.profile-notice{background:#2c4a58;color:#d2e9f2}.social-button{background:#e9f4f8;color:#254350}
+
+/* Azul mais claro para a interface */
+.brand,.icon-button{color:#d3effb}.reader-entry{background:#a6d7e9;color:#173b4c}.journey,.reader-controls{background:#294653;border-color:#4c6e7d}.bottom-nav,.sheet{background:#213b49;border-color:#496b7a}.journey-count{background:#466d7d;color:#e9f8fd}.nav-item.active{color:#dcf5ff}.day.done span,.day.today.done span{background:#c3e9f7;border-color:#c3e9f7;color:#173b4c}
+
+/* Textos auxiliares com leitura mais confortável */
+.nav-item{font-size:11px}.eyebrow,.section-kicker,.art-label,.reading-label{font-size:10px}.post-author strong{font-size:12px}.post-author small,.book-details span{font-size:10px}.journey-count,.filter,.reference,.reading-reference,.chapter-kicker,.chapter-intro{font-size:11px}.day small{font-size:10px}.journey-note,.caption,.source-note,.chapter-end,.end-note p{font-size:12px}.feed-action small{font-size:10px}.reader-caption{font-size:10px}.comments-area>small{font-size:10px}
+@media(max-width:400px){.feed-action small{font-size:10px}.book-details span{font-size:10px}}
+
+/* Navegação inferior em cinza azulado */
+.bottom-nav{background:#202b32;border-color:#34434c}
+
+.reader-entry small{font-size:12px}
+
+/* Marca centralizada no cabeçalho */
+header .brand{position:absolute;left:50%;transform:translateX(-50%)}
+header .header-actions{margin-left:auto}
+
+.journey + .reader-entry{margin-top:10px}
+
+.comment-form button{display:inline-flex;align-items:center;justify-content:center;gap:5px}.comment-form button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
