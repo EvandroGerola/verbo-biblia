@@ -81,4 +81,6 @@ header .header-actions{margin-left:auto}
 /* Cabeçalho na mesma cor da navegação inferior */
 header{background:#202b32;border-color:#34434c}
 
-.reader-entry{background:#8abed2}
+.reader-entry{background:#70a6bc;color:#080b0d}.reader-entry small{opacity:1}
+
+.nav-item .nav-profile-default{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#425763;color:#d8e7ed}.nav-profile-default svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.profile-avatar.placeholder svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
