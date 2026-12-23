@@ -11,7 +11,15 @@
   function getPosition(){const p=read('verbo-reading',{});return Number.isInteger(p.book)&&books[p.book]&&Number.isInteger(p.chapter)&&p.chapter>=0&&p.chapter<books[p.book].chapters.length?p:{book:john,chapter:0}}
   function hideReader(){if(reader)reader.hidden=true;initial.forEach(el=>el.hidden=false);entry.hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
   function openReader(){window.dispatchEvent(new Event('verbo-reading-opened'));initial.forEach(el=>el.hidden=true);entry.hidden=true;if(!reader){reader=document.createElement('section');reader.className='reader';main.appendChild(reader)}reader.hidden=false;const p=getPosition();currentBook=p.book;currentChapter=p.chapter;renderReader();window.scrollTo({top:0,behavior:'smooth'})}
-  function iconFor(name){if(/João/.test(name))return '☼';if(/Gênesis/.test(name))return '✿';if(/Êxodo/.test(name))return '♨';if(/Salmos/.test(name))return '♫';if(/Provérbios/.test(name))return '✧';if(/Mateus|Marcos|Lucas/.test(name))return '✝';if(/Apocalipse/.test(name))return '✦';return '❧'}
+  function iconFor(name){
+    let paths;
+    if(/João/.test(name))paths='<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>';
+    else if(/Mateus|Marcos|Lucas/.test(name))paths='<path d="M12 3v18M7 8h10"/>';
+    else if(/Salmos/.test(name))paths='<path d="M10 17V5l8-2v12M10 17c0 2-4 3-5 1s2-4 5-3m8 0c0 2-4 3-5 1s2-4 5-3"/>';
+    else if(/Apocalipse|Provérbios/.test(name))paths='<path d="M12 2.5 14.2 9 21 12l-6.8 3L12 21.5 9.8 15 3 12l6.8-3L12 2.5Z"/>';
+    else paths='<path d="M4 18c5-1 8-4 10-11M8 16c-3-1-4-4-3-7 3 0 6 1 7 4M12 12c1-4 4-6 8-6 0 4-2 7-7 8M4 18l-1 3"/>';
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths+'</svg>';
+  }
   function renderReader(){
     const book=books[currentBook], chapter=book.chapters[currentChapter];write('verbo-reading',{book:currentBook,chapter:currentChapter});
     const newTestamentStart=books.findIndex(b=>b.name==='Mateus');const isNew=currentBook>=newTestamentStart;const options=books.map((b,i)=>({b,i})).filter(({i})=>isNew?i>=newTestamentStart:i<newTestamentStart).map(({b,i})=>`<option value="${i}" ${i===currentBook?'selected':''}>${b.name}</option>`).join('');

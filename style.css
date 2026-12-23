@@ -106,3 +106,5 @@ header{background:#202b32;border-color:#34434c}
 
 
 .testament-picker{background:#294653;padding:14px 15px;border-radius:15px;margin-bottom:10px}.testament-picker label{display:block;color:#b1d1df;font-size:10px;font-weight:700;letter-spacing:1px}.testament-picker select{display:block;width:100%;margin-top:6px;background:#162b36;border:1px solid #486977;border-radius:9px;padding:10px 8px;color:#e4f3f9;font:12px "DM Sans",sans-serif}
+
+.book-avatar svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
