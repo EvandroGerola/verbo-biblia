@@ -1,12 +1,5 @@
 (() => {
-  let clientPromise;
-  async function authClient(){
-    const {supabaseUrl,supabasePublicKey}=window.VERBO_AUTH_CONFIG||{};
-    if(!supabaseUrl||!supabasePublicKey)return null;
-    if(location.protocol!=='https:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')throw new Error('Abra o aplicativo em HTTPS ou localhost para usar o login.');
-    if(!clientPromise)clientPromise=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(({createClient})=>createClient(supabaseUrl,supabasePublicKey)).catch(error=>{clientPromise=null;throw error});
-    return clientPromise;
-  }
+  async function authClient(){ return window.verboCloud.client(); }
   const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el};
   function setMessage(container,message){container.replaceChildren(element('p','profile-message',message))}
   window.openProfile=async function(){
