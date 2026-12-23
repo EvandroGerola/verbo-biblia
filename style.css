@@ -111,3 +111,5 @@ header{background:#202b32;border-color:#34434c}
 
 /* Navegação inferior mais legível no celular */
 @media(max-width:600px){.bottom-nav{height:80px}.nav-item{font-size:12px;gap:5px;min-width:60px}.nav-item span{font-size:26px}.nav-item[data-nav="salvos"] svg{width:25px;height:25px}.nav-item .nav-profile-default,.nav-item .nav-profile-photo{width:27px;height:27px}.nav-profile-default svg{width:22px;height:22px}.app{padding-bottom:100px}}
+
+.nav-item[data-nav="explorar"] span{display:flex;align-items:center;justify-content:center;width:25px;height:25px}.nav-item[data-nav="explorar"] svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
