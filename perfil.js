@@ -2,6 +2,27 @@
   async function authClient(){ return window.verboCloud.client(); }
   const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el};
   function setMessage(container,message){container.replaceChildren(element('p','profile-message',message))}
+  function updateNavAvatar(user){
+    const icon=document.querySelector('[data-nav="perfil"] span');
+    if(!icon)return;
+    icon.replaceChildren(document.createTextNode('☺'));
+    icon.classList.remove('nav-profile-photo');
+    const photo=user?.user_metadata?.avatar_url||user?.user_metadata?.picture;
+    if(!photo)return;
+    try{
+      const url=new URL(photo);
+      if(url.protocol!=='https:')return;
+      const img=document.createElement('img');
+      img.alt='';img.referrerPolicy='no-referrer';
+      img.onerror=()=>{img.remove();icon.textContent='☺';icon.classList.remove('nav-profile-photo')};
+      img.onload=()=>{icon.replaceChildren(img);icon.classList.add('nav-profile-photo')};
+      img.src=url.href;
+    }catch{}
+  }
+  authClient().then(client=>{
+    if(!client)return;
+    client.auth.onAuthStateChange((_event,session)=>updateNavAvatar(session?.user));
+  }).catch(()=>updateNavAvatar(null));
   window.openProfile=async function(){
     openSheet('Seu perfil','<div id="profile-body"><p>Carregando seu perfil...</p></div>');
     const body=document.querySelector('#profile-body');
