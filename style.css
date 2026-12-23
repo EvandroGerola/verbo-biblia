@@ -53,3 +53,32 @@ header .header-actions{margin-left:auto}
 .journey + .reader-entry{margin-top:10px}
 
 .comment-form button{display:inline-flex;align-items:center;justify-content:center;gap:5px}.comment-form button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Formulário de comentários ajustado à largura do celular */
+.comments-area{min-width:0;max-width:100%}.comment-form{width:100%;min-width:0}.comment-form input{width:0;min-width:0;flex:1 1 0}.comment-form button{width:44px;height:44px;flex:0 0 44px;padding:0}.comment-form button svg{width:20px;height:20px}
+
+.comment-item{display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;min-width:0}.comment-avatar{position:relative;flex:0 0 30px;width:30px;height:30px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#547687;color:#fff;font-size:13px;font-weight:700}.comment-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.comments-list .comment-item p{margin:0;min-width:0;line-height:1.5;padding-top:5px}
+
+.comments-more{display:block;padding:2px 0 10px 39px;border:0;background:none;color:#bbd8e5;font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;text-align:left}
+
+.daily-like-count{font-size:12px;line-height:1;margin-left:4px;vertical-align:2px}
+
+.post-actions .action[data-share] svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}.share-options{display:grid;gap:8px;padding-bottom:12px}.share-choice{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid #496978;border-radius:10px;padding:13px 14px;background:#243d49;color:#e3f3f9;font-family:inherit;font-size:14px;font-weight:600;text-decoration:none;text-align:left;cursor:pointer}.share-choice span{font-size:17px}.sheet .share-hint{font-size:12px;margin:2px 0 6px;color:#bad0da}
+
+.avatar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}.avatar{background:#3b5d6b;color:#d1ecf7}
+
+/* Ícones de curtida e compartilhamento alinhados */
+.post-actions .action[data-like],.post-actions .action[data-share]{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:24px;line-height:1;vertical-align:middle}.post-actions .action[data-like]{font-size:21px}.post-actions .action[data-share] svg{width:21px;height:21px}
+
+.post-actions .action[data-like] svg,.post-actions .action[data-share] svg{display:block;width:21px;height:21px;flex:0 0 21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.post-actions .action[data-like].liked svg{fill:currentColor}
+
+.welcome .eyebrow{font-size:12px}
+
+.reader-entry-icon{display:flex;align-items:center;justify-content:center}.reader-entry-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+#saved-open svg,.nav-item[data-nav="salvos"] svg,.post-actions [data-save] svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.post-actions [data-save].saved svg{fill:currentColor}.post-actions [data-save]{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px}.nav-item[data-nav="salvos"] span{display:flex;align-items:center;justify-content:center;height:23px}
+
+/* Cabeçalho na mesma cor da navegação inferior */
+header{background:#202b32;border-color:#34434c}
+
+.reader-entry{background:#8abed2}
